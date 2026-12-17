@@ -1,35 +1,33 @@
 package day02
 
 import (
+	"errors"
 	"fmt"
-	"slices"
-	"strings"
 )
 
-var waypoints = []string{"r", "o", "y", "g", "b", "v"}
+var waypoints = map[rune]int{'r': 0, 'o': 1, 'y': 2, 'g': 3, 'b': 4, 'v': 5}
 
-func SolvePuzzle1(input string) int {
+const waypointCount = 6
+
+func SolvePuzzle1(input string) (int, error) {
 	distanceSum := 0
-	previous := 0
-	for instruction := range strings.SplitSeq(input, "") {
-		current := slices.Index(waypoints, instruction)
-		if current == -1 {
-			fmt.Printf("Instruction %s not found in: %v\n", instruction, waypoints)
-			return 0
+	previous := waypoints['r']
+	for _, instruction := range input {
+		current, ok := waypoints[instruction]
+		if !ok {
+			return 0, fmt.Errorf("unknown instruction %q", instruction)
 		}
-		fmt.Printf("previous %v current %v\n", previous, current)
 		distanceStep := current - previous
 		if distanceStep <= 0 {
-			distanceStep = len(waypoints) + distanceStep
+			distanceStep = waypointCount + distanceStep
 		}
 		distanceSum += distanceStep
 		previous = current
 	}
-	fmt.Printf("Distance sum %v\n", distanceSum)
-	return distanceSum
+	return distanceSum, nil
 }
 
-func SolvePuzzle2(input string) int {
+func SolvePuzzle2(input string) (int, error) {
 	// TODO: solve puzzle 2
-	return 0
+	return 0, errors.New("not implemented")
 }

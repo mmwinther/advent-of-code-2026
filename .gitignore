@@ -1,2 +1,11 @@
 input.txt
 input_example.txt
+
+# Teaching workspace (see MISSION.md)
+MISSION.md
+NOTES.md
+RESOURCES.md
+lessons/
+reference/
+assets/
+learning-records/
