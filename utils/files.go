@@ -2,24 +2,23 @@ package utils
 
 import (
 	"bytes"
-	"fmt"
 	"os"
 	"path/filepath"
 	"runtime"
 	"testing"
 )
 
-func ReadInput(t *testing.T) string {
+// ReadFile reads the named file from the calling test's directory and
+// returns its contents with surrounding whitespace trimmed.
+func ReadFile(t *testing.T, name string) string {
+	t.Helper()
 	_, file, _, ok := runtime.Caller(1)
 	if !ok {
-		t.Fatal("Failed to get caller information. Can't determine which day to load.")
+		t.Fatal("failed to determine caller directory")
 	}
-
-	filePath := fmt.Sprintf("%s/input.txt", filepath.Dir(file))
-	content, err := os.ReadFile(filePath)
+	content, err := os.ReadFile(filepath.Join(filepath.Dir(file), name))
 	if err != nil {
-		t.Fatal("Input file not found. Make sure to run `make init` to complete the one-time setup.")
+		t.Fatalf("read %s: %v", name, err)
 	}
-
 	return string(bytes.TrimSpace(content))
 }

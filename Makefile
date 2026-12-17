@@ -5,3 +5,6 @@ init:
 
 day-%:
 	go test ./day$* -v
+
+run:
+	go run ./cmd/aoc $(day) $(puzzle)

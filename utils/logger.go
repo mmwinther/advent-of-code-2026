@@ -1,7 +1,10 @@
 package utils
 
-import "testing"
+import "fmt"
 
-func LogResult(t *testing.T, result int) {
-	t.Logf("Result: \x1b[34m%d\x1b[0m", result)
+// LogResult prints the result to stdout. Note that `go test` only surfaces
+// stdout from passing tests when run with -v (as `make day-XX` does); use
+// `go run ./cmd/aoc <day> <puzzle>` to print an answer without -v.
+func LogResult(result int) {
+	fmt.Printf("Result: %d\n", result)
 }

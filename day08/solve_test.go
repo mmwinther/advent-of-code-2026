@@ -1,19 +1,58 @@
 package day08_test
 
 import (
+	"testing"
+
 	"spissable/advent-of-go-template/day08"
 	"spissable/advent-of-go-template/utils"
-	"testing"
 )
 
 func TestSolvePuzzle1(t *testing.T) {
-	input := utils.ReadInput(t)
-	result := day08.SolvePuzzle1(input)
-	utils.LogResult(t, result)
+	// Add the worked example(s) here, e.g. {"input_example.txt", 1234}.
+	examples := []struct {
+		file string
+		want int
+	}{}
+	for _, ex := range examples {
+		t.Run(ex.file, func(t *testing.T) {
+			got, err := day08.SolvePuzzle1(utils.ReadFile(t, ex.file))
+			if err != nil {
+				t.Fatalf("SolvePuzzle1(%s): %v", ex.file, err)
+			}
+			if got != ex.want {
+				t.Errorf("SolvePuzzle1(%s) = %d, want %d", ex.file, got, ex.want)
+			}
+		})
+	}
+
+	result, err := day08.SolvePuzzle1(utils.ReadFile(t, "input.txt"))
+	if err != nil {
+		t.Fatalf("SolvePuzzle1: %v", err)
+	}
+	utils.LogResult(result)
 }
 
 func TestSolvePuzzle2(t *testing.T) {
-	input := utils.ReadInput(t)
-	result := day08.SolvePuzzle2(input)
-	utils.LogResult(t, result)
+	// Add the worked example(s) here, e.g. {"input_example.txt", 1234}.
+	examples := []struct {
+		file string
+		want int
+	}{}
+	for _, ex := range examples {
+		t.Run(ex.file, func(t *testing.T) {
+			got, err := day08.SolvePuzzle2(utils.ReadFile(t, ex.file))
+			if err != nil {
+				t.Fatalf("SolvePuzzle2(%s): %v", ex.file, err)
+			}
+			if got != ex.want {
+				t.Errorf("SolvePuzzle2(%s) = %d, want %d", ex.file, got, ex.want)
+			}
+		})
+	}
+
+	result, err := day08.SolvePuzzle2(utils.ReadFile(t, "input.txt"))
+	if err != nil {
+		t.Fatalf("SolvePuzzle2: %v", err)
+	}
+	utils.LogResult(result)
 }

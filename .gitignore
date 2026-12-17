@@ -1,5 +1,5 @@
 input.txt
-input_example.txt
+input_example*.txt
 
 # Teaching workspace (see MISSION.md)
 MISSION.md

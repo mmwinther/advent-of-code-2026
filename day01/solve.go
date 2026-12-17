@@ -9,46 +9,40 @@ import (
 	"strings"
 )
 
-func SolvePuzzle1(input string) int {
-	var common = map[int]int{}
-
+func SolvePuzzle1(input string) (int, error) {
+	common := map[int]int{}
 	for id := range strings.Lines(input) {
 		val, err := strconv.Atoi(strings.TrimSpace(id))
 		if err != nil {
-			fmt.Printf("Couldn't convert %s to int: %v\n", id, err)
-			return 0
+			return 0, fmt.Errorf("parsing %q: %w", id, err)
 		}
-		common[val] += 1
+		common[val]++
 	}
-	mostCommonIds := slices.SortedFunc(maps.Keys(common), func(a, b int) int {
-		return cmp.Compare(common[b], common[a]) // descending
+	mostCommon := slices.SortedFunc(maps.Keys(common), func(a, b int) int {
+		return cmp.Compare(common[b], common[a]) // descending frequency
 	})
 	product := 1
-	for _, id := range mostCommonIds[0:3] {
-		product = product * id
+	for _, id := range mostCommon[:3] {
+		product *= id
 	}
-	fmt.Println("Result:", product)
-	return product
+	return product, nil
 }
 
-func SolvePuzzle2(input string) int {
-	var common = map[int]int{}
-
+func SolvePuzzle2(input string) (int, error) {
+	common := map[int]int{}
 	for id := range strings.Lines(input) {
 		val, err := strconv.Atoi(strings.TrimSpace(id))
 		if err != nil {
-			fmt.Printf("Couldn't convert %s to int: %v\n", id, err)
-			return 0
+			return 0, fmt.Errorf("parsing %q: %w", id, err)
 		}
-		common[val] += 1
+		common[val]++
 	}
-	leastCommonIds := slices.SortedFunc(maps.Keys(common), func(a, b int) int {
-		return cmp.Compare(common[a], common[b]) // ascending
+	leastCommon := slices.SortedFunc(maps.Keys(common), func(a, b int) int {
+		return cmp.Compare(common[a], common[b]) // ascending frequency
 	})
 	product := 1
-	for _, id := range leastCommonIds[0:3] {
-		product = product * id
+	for _, id := range leastCommon[:3] {
+		product *= id
 	}
-	fmt.Println("Result:", product)
-	return product
+	return product, nil
 }
