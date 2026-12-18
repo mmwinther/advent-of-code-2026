@@ -1,15 +1,14 @@
 package day02
 
 import (
-	"errors"
+	"cmp"
 	"fmt"
+	"slices"
 )
 
-var waypoints = map[rune]int{'r': 0, 'o': 1, 'y': 2, 'g': 3, 'b': 4, 'v': 5}
-
-const waypointCount = 6
-
 func SolvePuzzle1(input string) (int, error) {
+	var waypoints = map[rune]int{'r': 0, 'o': 1, 'y': 2, 'g': 3, 'b': 4, 'v': 5}
+	const waypointCount = 6
 	distanceSum := 0
 	previous := waypoints['r']
 	for _, instruction := range input {
@@ -28,6 +27,10 @@ func SolvePuzzle1(input string) (int, error) {
 }
 
 func SolvePuzzle2(input string) (int, error) {
-	// TODO: solve puzzle 2
-	return 0, errors.New("not implemented")
+	var rank = map[rune]int{'r': 0, 'v': 1, 'b': 2, 'g': 3, 'y': 4, 'o': 5}
+	runes := []rune(input)
+	slices.SortFunc(runes, func(a rune, b rune) int {
+		return cmp.Compare(rank[a], rank[b])
+	})
+	return SolvePuzzle1(string(runes))
 }

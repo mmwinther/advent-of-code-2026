@@ -42,7 +42,12 @@ func TestSolvePuzzle2(t *testing.T) {
 	examples := []struct {
 		file string
 		want int
-	}{}
+	}{
+		{"input_example_p2_1.txt", 32},
+		{"input_example_p2_2.txt", 33},
+		{"input_example_p2_3.txt", 55},
+		{"input_example_p2_4.txt", 103},
+	}
 	for _, ex := range examples {
 		t.Run(ex.file, func(t *testing.T) {
 			got, err := day02.SolvePuzzle2(utils.ReadFile(t, ex.file))
