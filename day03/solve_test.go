@@ -3,8 +3,8 @@ package day03_test
 import (
 	"testing"
 
-	"spissable/advent-of-go-template/day03"
-	"spissable/advent-of-go-template/utils"
+	"mmwinther/advent-of-code-2026/day03"
+	"mmwinther/advent-of-code-2026/utils"
 )
 
 func TestSolvePuzzle1(t *testing.T) {
@@ -12,7 +12,18 @@ func TestSolvePuzzle1(t *testing.T) {
 	examples := []struct {
 		file string
 		want int
-	}{}
+	}{
+		{"input_example_1.txt", 1},
+		{"input_example_2.txt", 1},
+		{"input_example_3.txt", 1},
+		{"input_example_4.txt", 1},
+		{"input_example_5.txt", 2},
+		{"input_example_6.txt", 2},
+		{"input_example_7.txt", 2},
+		{"input_example_8.txt", 2},
+		{"input_example_9.txt", 5},
+		{"input_example_10.txt", 30},
+	}
 	for _, ex := range examples {
 		t.Run(ex.file, func(t *testing.T) {
 			got, err := day03.SolvePuzzle1(utils.ReadFile(t, ex.file))
