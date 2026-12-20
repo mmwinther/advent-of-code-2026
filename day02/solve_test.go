@@ -3,8 +3,8 @@ package day02_test
 import (
 	"testing"
 
-	"spissable/advent-of-go-template/day02"
-	"spissable/advent-of-go-template/utils"
+	"mmwinther/advent-of-code-2026/day02"
+	"mmwinther/advent-of-code-2026/utils"
 )
 
 func TestSolvePuzzle1(t *testing.T) {
