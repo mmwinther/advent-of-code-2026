@@ -1,6 +1,7 @@
 package day03
 
 import (
+	"cmp"
 	"errors"
 	"slices"
 	"strings"
@@ -38,6 +39,42 @@ func SolvePuzzle1(input string) (int, error) {
 }
 
 func SolvePuzzle2(input string) (int, error) {
-	// TODO: solve puzzle 2
-	return 0, errors.New("not implemented")
+	if input == "" {
+		return 0, errors.New("no input")
+	}
+	type Coord struct {
+		x int
+		y int
+	}
+	trees := map[Coord]bool{}
+	for y, line := range strings.Split(input, "\n") {
+		for x, item := range line {
+			if item == '#' {
+				trees[Coord{x, y}] = true
+			}
+		}
+	}
+	squares := map[[4]Coord]bool{}
+	for first := range trees {
+		for second := range trees {
+			if first.y < second.y || first.x < second.x {
+				translation := Coord{second.x - first.x, second.y - first.y}
+				third := Coord{first.x - translation.y, first.y + translation.x}
+				fourth := Coord{second.x - translation.y, second.y + translation.x}
+				candidate := []Coord{first, second, third, fourth}
+				slices.SortFunc(candidate, func(a Coord, b Coord) int {
+					if c := cmp.Compare(a.x, b.x); c != 0 {
+						return c
+					}
+					return cmp.Compare(a.y, b.y)
+				})
+				var key [4]Coord
+				copy(key[:], candidate)
+				if !squares[key] && trees[third] && trees[fourth] {
+					squares[key] = true
+				}
+			}
+		}
+	}
+	return len(squares), nil
 }
